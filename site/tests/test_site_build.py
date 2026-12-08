@@ -94,6 +94,20 @@ class SiteBuildTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('release approval', result.stderr.lower())
 
+    def test_verified_review_excerpts_replace_placeholders(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = self.build(directory)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            home = BeautifulSoup((Path(directory) / 'index.html').read_text(encoding='utf-8'), 'html.parser')
+            reviews = home.select_one('#reviews')
+            self.assertEqual(len(reviews.select('blockquote')), 3)
+            self.assertIn('คลินิกสะอาด คุณหมอใจดี', reviews.get_text())
+            self.assertIn('ArtNapat ArtNapat', reviews.get_text())
+            self.assertTrue(reviews.select('a[href="https://maps.app.goo.gl/ErVh54UezWfu4Br77"]'))
+            self.assertEqual(reviews.select_one('time')['datetime'], '2026-12-08')
+            self.assertNotIn('รอรีวิวจริง', reviews.get_text())
+            self.assertNotIn('พื้นที่สำหรับ', reviews.get_text())
+
     def test_approved_release_excludes_unknown_doctors_and_review_placeholders(self):
         # Approval is a temporary fixture, never a change to real clinic content.
         with tempfile.TemporaryDirectory() as directory:
@@ -104,7 +118,9 @@ class SiteBuildTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             home = BeautifulSoup((target / 'index.html').read_text(encoding='utf-8'), 'html.parser')
             self.assertEqual(len(home.select('.doctor-card')), 1)
-            self.assertFalse(home.select('#reviews,.preview-bar,.pending-label'))
+            self.assertFalse(home.select('.preview-bar,.pending-label'))
+            self.assertEqual(len(home.select('#reviews blockquote')), 3)
+            self.assertNotIn('พื้นที่สำหรับ', home.select_one('#reviews').get_text())
             self.assertEqual(home.select_one('meta[name="robots"]')['content'], 'index,follow')
             self.assertNotIn('Disallow: /', (target / 'robots.txt').read_text())
 

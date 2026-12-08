@@ -15,6 +15,7 @@ from xml.sax.saxutils import escape as xml_escape
 
 from bs4 import BeautifulSoup
 from content_validation import validate_editorial, validate_slug
+from render_reviews import render_reviews
 
 ROOT = Path(__file__).resolve().parents[1]
 esc = escape
@@ -94,7 +95,7 @@ def structured_data(site):
     return {'@context': 'https://schema.org', '@graph': graph}
 
 
-def render_home(stage, site, services, mode):
+def render_home(stage, site, services, reviews, mode):
     c = site['clinic']
     page = BeautifulSoup((stage / 'index.html').read_text(encoding='utf-8'), 'html.parser')
     page.title.string = c['name'] + ' สันกำแพง เชียงใหม่'
@@ -132,8 +133,9 @@ def render_home(stage, site, services, mode):
     page.select_one('#care').append(fragment(links))
     page.select_one('#articles').append(fragment('<p class="article-hub-link"><a class="text-link" href="/articles/">ดูบทความทั้งหมด ↗</a></p>'))
     page.select_one('.team-note').string = 'คุณหมออนุธิดา: ชื่อและคุณวุฒิยืนยันแล้ว · ประวัติและรายชื่อคุณหมออีก 7 ท่านรอข้อมูลยืนยัน'
+    render_reviews(page, reviews)
     if mode == 'production':
-        for element in page.select('#reviews,.preview-bar,#notes,.section-draft-note,a[href="#reviews"]'):
+        for element in page.select('.preview-bar,#notes,.section-draft-note'):
             element.decompose()
         avatars = page.select_one('.avatars')
         avatars.clear()
@@ -147,6 +149,7 @@ def render_home(stage, site, services, mode):
 
 def build(output, mode='preview'):
     site, services, editorial = load('site.json'), load('services.json'), load('editorial-drafts.json')
+    reviews = load('reviews.json')
     validate(site, services, editorial)
     if mode == 'production':
         # A checked-in boolean is an explicit release gate; the editor cannot change it.
@@ -172,7 +175,7 @@ def build(output, mode='preview'):
         shutil.copyfile(ROOT / 'templates/index.html', stage / 'index.html')
         env = dict(os.environ, DENTANEER_BUILD_OUTPUT=str(stage), PYTHONIOENCODING='utf-8')
         subprocess.run([sys.executable, str(ROOT / 'tools/render-editorial.py')], env=env, check=True, capture_output=True)
-        render_home(stage, site, services, mode)
+        render_home(stage, site, services, reviews, mode)
         for service in services['services']:
             body = '<span class="pending-label">ฉบับร่าง · รอทันตแพทย์ตรวจทาน</span><p class="editorial-lead">' + esc(service['lead']) + '</p>'
             for section in service['sections']:

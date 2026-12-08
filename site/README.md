@@ -18,6 +18,7 @@ Sources:
 - `content/site.json`: owner-confirmed clinic, hours and dentist identity.
 - `content/services.json`: five sourced service drafts.
 - `content/editorial-drafts.json`: three full articles and ten FAQ answers.
+- `content/reviews.json`: three short public Google Maps excerpts, with attribution and a dated rating/count snapshot.
 - `templates/index.html`: approved homepage design.
 - `static/`: styles, interactions and used images.
 
@@ -36,6 +37,8 @@ Dentist: อนุธิดา ฝั้นสาย — ทันตแพท�
 ## Review and release
 
 Current output uses `noindex,nofollow` and draft medical labels. No invented testimonials, prices, eligibility or ratings. Noindex is not access control; keep the server on loopback. Any shared preview needs an access decision.
+
+Reviews were checked directly on the owner-supplied Google Maps listing on 8 December 2026: 4.9/5 from 174 reviews. Three short excerpts are attributed to Softcrab, ArtNapat ArtNapat and สกุณา. They are explicitly labeled as selected excerpts, with source links. The rating/count are a manual snapshot dated on the page; there is no automatic review synchronization, Review schema or AggregateRating schema. Recheck the source before changing this data. No treatment, insurance or outcome claims from the longer reviews were copied into clinic facts.
 
 Visible contacts and Dentist/Person JSON-LD use the same data. Canonicals target future `https://www.dentaneerclinic.com` URLs. The builder creates social metadata, robots/sitemap, 404 and `_redirects` for `/home` and `/สาระนาร`.
 
