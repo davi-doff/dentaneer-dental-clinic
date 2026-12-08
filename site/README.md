@@ -1,0 +1,63 @@
+# Dentaneer website preparation
+
+The approved green/cream website is in this directory, separate from the older React app at the repository root. The live Google Site and domain are unchanged.
+
+## Run and edit
+
+Requires Python 3.12 and `pip install -r requirements.txt`.
+
+```powershell
+python tools/build-site.py
+python tools/serve-preview.py --port 4318
+```
+
+Open http://127.0.0.1:4318. This server binds only to this computer, applies explicit old-URL redirects and returns a real 404 for unknown pages.
+
+Sources:
+
+- `content/site.json`: owner-confirmed clinic, hours and dentist identity.
+- `content/services.json`: five sourced service drafts.
+- `content/editorial-drafts.json`: three full articles and ten FAQ answers.
+- `templates/index.html`: approved homepage design.
+- `static/`: styles, interactions and used images.
+
+Rebuild after editing. Editable JSON and the renderer work; a browser CMS is **not yet implemented**. Local versus online access awaits the owner's choice. The old React appointment admin does not edit this website.
+
+## Owner-confirmed information — 8 December 2026
+
+Address: 16/5-6 หมู่ 2 ตำบลต้นเปา อำเภอสันกำแพง จังหวัดเชียงใหม่.
+
+Open daily: Monday–Friday 12:00–20:00; Saturday–Sunday 09:00–18:00.
+
+Phone: 061-6245053. [Google Maps](https://maps.app.goo.gl/ErVh54UezWfu4Br77). [LINE @dentaneer](https://lin.ee/PQXEHQ5). [Facebook](https://www.facebook.com/DentaneerDC).
+
+Dentist: อนุธิดา ฝั้นสาย — ทันตแพทย์วุฒิบัตรสาขาทันตกรรมทั่วไปขั้นสูง. Her schedule and seven other dentists' identities/qualifications remain unconfirmed. Preview retains draft placements; approved production output excludes unconfirmed profiles and empty reviews.
+
+## Review and release
+
+Current output uses `noindex,nofollow` and draft medical labels. No invented testimonials, prices, eligibility or ratings. Noindex is not access control; keep the server on loopback. Any shared preview needs an access decision.
+
+Visible contacts and Dentist/Person JSON-LD use the same data. Canonicals target future `https://www.dentaneerclinic.com` URLs. The builder creates social metadata, robots/sitemap, 404 and `_redirects` for `/home` and `/สาระนาร`.
+
+`python tools/build-site.py --mode production` currently fails intentionally. Owner release approval and identified, dated clinical review records are required. Never mark flags just to pass a build. Complete CMS/hosting, HTTPS, apex/www and legacy URL checks before switching DNS. This command never deploys anything.
+
+Optional Netlify preview configuration is prepared. Set the repository's `site` directory as its base, build preview mode and publish only `dist`. No account/project is connected and no deployment occurred. [Netlify settings reference](https://docs.netlify.com/build/configure-builds/overview/).
+
+The GitHub workflow tests/builds only this directory and uploads a seven-day preview ZIP. It has no hosting credentials and does not publish or change DNS. Keep the feature branch separate from `main` until migration approval.
+
+## Verify
+
+```powershell
+python -m unittest discover -s tests -v
+python tools/build-site.py
+```
+
+Local Edge checks also cover the homepage at 1440/768/390/360 px, all five services at 1440/390/360 px, three article dialogs/reading pages, ten FAQ answers, eight matching dentist dialogs, contacts and local asset links. Private QA/downloads are excluded from Git and deployment.
+
+## Remaining launch work
+
+- Choose local or online CMS; implement and verify persistent editing and access control.
+- Actual clinical review and confirmed clinic-specific service details.
+- Remaining dentist data, or omit those profiles at launch.
+- Connect hosting, review a shared preview and obtain final migration approval.
+- Back up DNS, check old paths and retain rollback before replacing the Google Sites mapping. Do not delete the old site or cancel domain registration during preparation.

@@ -1,0 +1,29 @@
+{
+  "canonical_origin": "https://www.dentaneerclinic.com",
+  "release_approved": false,
+  "confirmed_on": "2026-12-08",
+  "clinic": {
+    "name": "เดนทาเนียร์ คลินิกทันตกรรม",
+    "address": "16/5-6 หมู่ 2 ตำบลต้นเปา อำเภอสันกำแพง จังหวัดเชียงใหม่",
+    "street_address": "16/5-6 หมู่ 2 ตำบลต้นเปา",
+    "locality": "อำเภอสันกำแพง",
+    "region": "เชียงใหม่",
+    "phone": "061-6245053",
+    "maps_url": "https://maps.app.goo.gl/ErVh54UezWfu4Br77",
+    "weekday_hours": ["12:00", "20:00"],
+    "weekend_hours": ["09:00", "18:00"],
+    "line_id": "@dentaneer",
+    "line_url": "https://lin.ee/PQXEHQ5",
+    "facebook_url": "https://www.facebook.com/DentaneerDC"
+  },
+  "doctors": [
+    {"id": "1", "name": "อนุธิดา ฝั้นสาย", "qualification": "ทันตแพทย์วุฒิบัตรสาขาทันตกรรมทั่วไปขั้นสูง", "confirmed": true},
+    {"id": "2", "name": null, "qualification": null, "confirmed": false},
+    {"id": "3", "name": null, "qualification": null, "confirmed": false},
+    {"id": "4", "name": null, "qualification": null, "confirmed": false},
+    {"id": "5", "name": null, "qualification": null, "confirmed": false},
+    {"id": "6", "name": null, "qualification": null, "confirmed": false},
+    {"id": "7", "name": null, "qualification": null, "confirmed": false},
+    {"id": "8", "name": null, "qualification": null, "confirmed": false}
+  ]
+}
