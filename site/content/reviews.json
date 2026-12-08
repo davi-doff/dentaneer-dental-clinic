@@ -1,0 +1,29 @@
+{
+  "source": "Google Maps",
+  "source_url": "https://maps.app.goo.gl/ErVh54UezWfu4Br77",
+  "verified_from_primary_source": true,
+  "verified_on": "2026-12-08",
+  "update_mode": "manual_snapshot",
+  "rating": 4.9,
+  "review_count": 174,
+  "reviews": [
+    {
+      "author": "Softcrab",
+      "excerpt": "พนักงานยิ้มแย้มแจ่มใสบริการดีเยี่ยม",
+      "rating": 5,
+      "source_displayed_date": "ปีที่แล้ว"
+    },
+    {
+      "author": "ArtNapat ArtNapat",
+      "excerpt": "หมอให้คำปรึกษาดีมาก",
+      "rating": 5,
+      "source_displayed_date": "3 เดือนที่แล้ว"
+    },
+    {
+      "author": "สกุณา",
+      "excerpt": "คลินิกสะอาด คุณหมอใจดี",
+      "rating": 5,
+      "source_displayed_date": "4 เดือนที่แล้ว"
+    }
+  ]
+}
