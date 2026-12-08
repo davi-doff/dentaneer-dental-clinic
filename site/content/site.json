@@ -1,6 +1,8 @@
 {
   "canonical_origin": "https://www.dentaneerclinic.com",
-  "release_approved": false,
+  "release_approved": true,
+  "release_approved_on": "2026-12-08",
+  "release_approval_reference": "Owner requested publishing this website in place of the existing website. Unreviewed clinical drafts remain excluded.",
   "confirmed_on": "2026-12-08",
   "clinic": {
     "name": "เดนทาเนียร์ คลินิกทันตกรรม",

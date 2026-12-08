@@ -108,7 +108,12 @@ class SiteBuildTests(unittest.TestCase):
 
     def test_production_requires_explicit_release_approval(self):
         with tempfile.TemporaryDirectory() as directory:
-            result = self.build(directory, 'production')
+            root = self.fixture(directory)
+            path = root / 'content/site.json'
+            site = json.loads(path.read_text(encoding='utf-8'))
+            site['release_approved'] = False
+            path.write_text(json.dumps(site), encoding='utf-8')
+            result = self.run_fixture(root, 'production')
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('release approval', result.stderr.lower())
 
