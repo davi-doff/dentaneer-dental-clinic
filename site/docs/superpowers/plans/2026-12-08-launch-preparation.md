@@ -53,5 +53,5 @@ Files: content/services.json, tools/build-site.py, dist/services/*, dist/robots.
 
 - [x] Copy only necessary website sources and tests into repository/site; exclude generated output from Git, QA, downloaded references and secrets. CI creates the build artifact.
 - [x] Run build, test and a fresh independent review. Fix important findings with regression coverage.
-- [ ] Push the feature branch and create a draft PR. Configure or document the selected preview hosting target.
+- [x] Push the feature branch and create draft PR #1. Build-only GitHub preview artifact passes CI; optional Netlify settings are documented, with hosting connection still pending.
 - [ ] Report completed work, remaining approvals and any external setup requirement. Do not merge or change DNS.
