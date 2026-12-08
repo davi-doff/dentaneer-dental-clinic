@@ -17,13 +17,61 @@
     "facebook_url": "https://www.facebook.com/DentaneerDC"
   },
   "doctors": [
-    {"id": "1", "name": "อนุธิดา ฝั้นสาย", "qualification": "ทันตแพทย์วุฒิบัตรสาขาทันตกรรมทั่วไปขั้นสูง", "confirmed": true},
-    {"id": "2", "name": null, "qualification": null, "confirmed": false},
-    {"id": "3", "name": null, "qualification": null, "confirmed": false},
-    {"id": "4", "name": null, "qualification": null, "confirmed": false},
-    {"id": "5", "name": null, "qualification": null, "confirmed": false},
-    {"id": "6", "name": null, "qualification": null, "confirmed": false},
-    {"id": "7", "name": null, "qualification": null, "confirmed": false},
-    {"id": "8", "name": null, "qualification": null, "confirmed": false}
+    {
+      "id": "1", "prefix": "ทพญ.", "name": "อนุธิดา ฝั้นสาย", "english_name": "Anutida Funsai",
+      "qualification": "ทันตแพทย์วุฒิบัตรสาขาทันตกรรมทั่วไปขั้นสูง", "confirmed": true,
+      "care": ["ทันตกรรมจัดฟันและจัดฟันใส", "รากฟันเทียม วีเนียร์ ฟันปลอม ครอบฟัน", "ทันตกรรมทั่วไปขั้นสูง"],
+      "image": "assets/doctor-hero.jpg", "schedule": null,
+      "confirmation_source": "owner_and_live_clinic_website", "source_url": "https://www.dentaneerclinic.com/home", "source_checked_on": "2026-12-08"
+    },
+    {
+      "id": "2", "prefix": "ทพ.", "name": "วัชรภูมิ อัจฉริยวงศ์", "english_name": "Watcharapoom Ajchariyawong",
+      "qualification": "DDS", "confirmed": true,
+      "care": ["ศัลยกรรมช่องปาก ผ่าฟันคุด ถอนฟันคุด", "รากฟันเทียม", "ทันตกรรมทั่วไป ขูดหินปูน อุดฟัน ถอนฟัน"],
+      "image": "assets/source-17.jpg", "schedule": null,
+      "confirmation_source": "live_clinic_website", "source_url": "https://www.dentaneerclinic.com/home", "source_checked_on": "2026-12-08"
+    },
+    {
+      "id": "3", "prefix": "ทพญ.", "name": "ฉัตริกา พลเล็ก", "english_name": "Chatcharika Ponlek",
+      "qualification": "DDS", "confirmed": true,
+      "care": ["ทันตกรรมจัดฟัน", "ทันตกรรมทั่วไป ขูดหินปูน อุดฟัน ถอนฟัน"],
+      "image": "assets/source-18.jpg", "schedule": null,
+      "confirmation_source": "live_clinic_website", "source_url": "https://www.dentaneerclinic.com/home", "source_checked_on": "2026-12-08"
+    },
+    {
+      "id": "4", "prefix": "ทพญ.", "name": "ยศวรรณ หมื่นสายญาติ", "english_name": "Yossawan Muensaiyat",
+      "qualification": "DDS", "confirmed": true,
+      "care": ["ทันตกรรมจัดฟัน", "ทันตกรรมทั่วไป ขูดหินปูน อุดฟัน ถอนฟัน"],
+      "image": "assets/source-19.jpg", "schedule": null,
+      "confirmation_source": "live_clinic_website", "source_url": "https://www.dentaneerclinic.com/home", "source_checked_on": "2026-12-08"
+    },
+    {
+      "id": "5", "prefix": "ทพญ.", "name": "พิจิตรา จันคณา", "english_name": "Pijitra Junkana",
+      "qualification": "DDS", "confirmed": true,
+      "care": ["ทันตกรรมจัดฟัน", "ทันตกรรมทั่วไป ขูดหินปูน อุดฟัน ถอนฟัน"],
+      "image": "assets/source-20.jpg", "schedule": null,
+      "confirmation_source": "live_clinic_website", "source_url": "https://www.dentaneerclinic.com/home", "source_checked_on": "2026-12-08"
+    },
+    {
+      "id": "6", "prefix": "ทพญ.", "name": "ชุณหกานต์ ตฤณเศรษโกศล", "english_name": "Chunhakarn Trinnakatekosol",
+      "qualification": "DDS", "confirmed": true,
+      "care": ["ทันตกรรมจัดฟัน", "ทันตกรรมทั่วไป ขูดหินปูน อุดฟัน ถอนฟัน"],
+      "image": "assets/source-21.jpg", "schedule": null,
+      "confirmation_source": "live_clinic_website", "source_url": "https://www.dentaneerclinic.com/home", "source_checked_on": "2026-12-08"
+    },
+    {
+      "id": "7", "prefix": "ทพญ.", "name": "ศศิพิมล ธาตุอินจันทร์", "english_name": "Sasipimon Thatinjun",
+      "qualification": "DDS", "confirmed": true,
+      "care": ["ทันตกรรมเด็ก", "ทันตกรรมทั่วไป ขูดหินปูน อุดฟัน ถอนฟัน"],
+      "image": "assets/source-22.jpg", "schedule": null,
+      "confirmation_source": "live_clinic_website", "source_url": "https://www.dentaneerclinic.com/home", "source_checked_on": "2026-12-08"
+    },
+    {
+      "id": "8", "prefix": "ทพ.", "name": "ศุภวัฒน์ พงษ์นุ่มกุล", "english_name": "Suppawat Pongnumkul",
+      "qualification": "DDS", "confirmed": true,
+      "care": ["ทันตกรรมประดิษฐ์, ฟันปลอม", "ทันตกรรมทั่วไป ขูดหินปูน อุดฟัน ถอนฟัน"],
+      "image": "assets/source-23.jpg", "schedule": null,
+      "confirmation_source": "live_clinic_website", "source_url": "https://www.dentaneerclinic.com/home", "source_checked_on": "2026-12-08"
+    }
   ]
 }

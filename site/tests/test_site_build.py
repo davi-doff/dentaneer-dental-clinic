@@ -47,7 +47,25 @@ class SiteBuildTests(unittest.TestCase):
         self.assertEqual(site['clinic']['weekend_hours'], ['09:00', '18:00'])
         self.assertEqual(site['doctors'][0]['name'], 'อนุธิดา ฝั้นสาย')
         self.assertEqual(site['doctors'][0]['qualification'], 'ทันตแพทย์วุฒิบัตรสาขาทันตกรรมทั่วไปขั้นสูง')
-        self.assertTrue(all(not d['confirmed'] for d in site['doctors'][1:]))
+        self.assertTrue(all(d['confirmed'] for d in site['doctors']))
+        self.assertEqual(site['clinic']['line_url'], 'https://lin.ee/PQXEHQ5')
+
+    def test_live_clinic_roster_and_additional_services(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = self.build(directory)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            home = BeautifulSoup((Path(directory) / 'index.html').read_text(encoding='utf-8'), 'html.parser')
+            self.assertIn('วัชรภูมิ อัจฉริยวงศ์', home.select_one('#doctor-name-2').get_text())
+            self.assertIn('ศศิพิมล ธาตุอินจันทร์', home.select_one('#doctor-name-7').get_text())
+            card = home.select_one('#doctor-name-7').find_parent('article')
+            self.assertEqual(card.select_one('img')['src'], 'assets/source-22.jpg')
+            self.assertIn('ทันตกรรมเด็ก', card.get_text())
+            self.assertIn('ทันตกรรมประดิษฐ์', home.select_one('#doctor-profile-8').get_text())
+            self.assertNotIn('รอชื่อ', home.select_one('#people').get_text())
+            self.assertNotIn('รอข้อมูลยืนยัน', home.select_one('#people').get_text())
+            care = home.select_one('#care').get_text()
+            for name in ['รักษารากฟัน', 'ครอบฟัน', 'ฟอกสีฟัน', 'ฟันปลอม', 'ขูดหินปูน', 'ศัลยกรรมช่องปาก']:
+                self.assertIn(name, care)
 
     def test_preview_contact_matches_structured_data(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -113,11 +131,16 @@ class SiteBuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = self.fixture(directory)
             self.approve_fixture(root)
+            site_path = root / 'content/site.json'
+            site = json.loads(site_path.read_text(encoding='utf-8'))
+            site['doctors'][-1]['confirmed'] = False
+            site_path.write_text(json.dumps(site), encoding='utf-8')
             target = root / 'dist'
             result = self.run_fixture(root, 'production')
             self.assertEqual(result.returncode, 0, result.stderr)
             home = BeautifulSoup((target / 'index.html').read_text(encoding='utf-8'), 'html.parser')
-            self.assertEqual(len(home.select('.doctor-card')), 1)
+            self.assertEqual(len(home.select('.doctor-card')), 7)
+            self.assertFalse(home.select('#doctor-name-8,#doctor-profile-8'))
             self.assertFalse(home.select('.preview-bar,.pending-label'))
             self.assertEqual(len(home.select('#reviews blockquote')), 3)
             self.assertNotIn('พื้นที่สำหรับ', home.select_one('#reviews').get_text())

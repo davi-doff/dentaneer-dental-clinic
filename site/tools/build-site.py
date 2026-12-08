@@ -53,6 +53,19 @@ def validate(site, services, editorial):
         hours = c[key]
         if len(hours) != 2 or any(not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', x) for x in hours) or hours[0] >= hours[1]:
             raise ValueError(f'Invalid {key}')
+    doctor_ids = set()
+    for doctor in site['doctors']:
+        if type(doctor['confirmed']) is not bool or doctor['id'] in doctor_ids:
+            raise ValueError('Invalid or duplicate doctor record')
+        doctor_ids.add(doctor['id'])
+        if doctor['confirmed']:
+            if not all(isinstance(doctor.get(k), str) and doctor[k].strip() for k in ['name', 'prefix', 'qualification', 'english_name']):
+                raise ValueError('Confirmed doctor identity is incomplete')
+            image = (ROOT / 'static' / doctor['image']).resolve()
+            if not image.is_relative_to(ROOT / 'static/assets') or not image.is_file():
+                raise ValueError('Doctor portrait must reference a bundled asset')
+            if not doctor.get('care') or any(not isinstance(item, str) or not item.strip() for item in doctor['care']):
+                raise ValueError('Confirmed doctor care fields are required')
     if len(services['services']) != 5:
         raise ValueError('Expected five service drafts')
     service_slugs = set()
@@ -111,28 +124,40 @@ def render_home(stage, site, services, reviews, mode):
                 name.find_parent('article').decompose()
                 dialog.decompose()
             continue
-        name.string = 'ทพญ. ' + doctor['name'] if ident == '1' else doctor['name']
+        full_name = doctor['prefix'] + ' ' + doctor['name']
+        english_name = 'Dr. ' + doctor['english_name']
+        name.string = full_name
         card = name.find_parent('article')
-        card.select_one('.doctor-placeholder').string = 'ชื่อและคุณวุฒิที่เจ้าของยืนยัน'
+        card.select_one('.doctor-placeholder').string = english_name
+        card.select_one('.doctor-placeholder')['class'] = ['doctor-english-name']
         card.select('.doctor-bio dd')[0].string = doctor['qualification']
-        card.select('.doctor-bio dd')[1].string = 'ทันตกรรมทั่วไปขั้นสูง' if ident == '1' else 'รอข้อมูลยืนยัน'
+        card.select('.doctor-bio dd')[1].string = ' · '.join(doctor['care'])
+        card.select_one('img')['src'] = doctor['image']
         card.select_one('img')['alt'] = doctor['name']
-        dialog.select_one('h2').string = doctor['name']
-        dialog.select_one('.pending-label').string = 'ชื่อและคุณวุฒิยืนยันแล้ว · ตารางออกตรวจรอยืนยัน'
+        dialog.select_one('h2').string = full_name
+        dialog.select_one('.pending-label').string = english_name
+        dialog.select_one('.pending-label')['class'] = ['doctor-english-name']
+        dialog.select_one('img')['src'] = doctor['image']
         dialog.select_one('img')['alt'] = doctor['name']
         values = dialog.select('.doctor-profile-fields dd')
-        values[0].string = doctor['name']
+        values[0].string = full_name
         values[1].string = doctor['qualification']
-        values[2].string = 'ทันตกรรมทั่วไปขั้นสูง' if ident == '1' else 'รอข้อมูลยืนยัน'
-        dialog.select_one('.draft-note').string = 'ชื่อและคุณวุฒิตามข้อมูลที่เจ้าของยืนยันวันที่ 8 ธันวาคม 2569 กรุณาสอบถามตารางออกตรวจกับคลินิกก่อนนัดหมาย'
+        values[2].clear()
+        values[2].append(fragment('<ul class="doctor-care-list">' + ''.join('<li>' + esc(item) + '</li>' for item in doctor['care']) + '</ul>'))
+        values[3].find_previous_sibling('dt').string = 'วันออกตรวจ'
+        values[3].string = doctor.get('schedule') or 'สอบถามวันออกตรวจกับคลินิกก่อนนัดหมาย'
+        dialog.select_one('.draft-note').string = 'ติดต่อคลินิกผ่าน LINE หรือโทรศัพท์ เพื่อสอบถามวันออกตรวจและนัดหมายกับคุณหมอท่านนี้'
     details = f'''<div class="clinic-contact-details"><div><h3>แวะมาหาเรา</h3><address>{esc(c['name'])}<br>{esc(c['address'])}</address><a class="map-link" href="{esc(c['maps_url'])}" target="_blank" rel="noopener noreferrer">เปิดเส้นทางใน Google Maps ↗</a></div><div><h3>เปิดทุกวัน</h3><dl class="opening-hours"><div><dt>จันทร์–ศุกร์</dt><dd>{'–'.join(c['weekday_hours'])} น.</dd></div><div><dt>เสาร์–อาทิตย์</dt><dd>{'–'.join(c['weekend_hours'])} น.</dd></div></dl><a class="contact-phone" href="tel:{telephone(c)}">{esc(c['phone'])}</a><p class="contact-small">ติดต่อคลินิกเพื่อสอบถามวันและเวลานัดหมาย</p></div></div>'''
     page.select_one('#contact .contact-channels').insert_before(fragment(details))
     page.select_one('.contact-line-id').string = 'LINE ID: ' + c['line_id']
     page.select_one('.mobile-contact').append(fragment(f'<a class="mobile-contact-link mobile-phone" href="tel:{telephone(c)}"><span aria-hidden="true">☎</span><span>โทรคลินิก</span></a>'))
     links = '<nav class="service-detail-links" aria-label="ข้อมูลบริการฉบับร่าง"><p>ทำความรู้จักแต่ละเรื่องก่อนปรึกษาคุณหมอ</p>' + ''.join(f'<a href="/services/{s["slug"]}/">{esc(s["title"])} <span aria-hidden="true">↗</span></a>' for s in services['services']) + '</nav>'
     page.select_one('#care').append(fragment(links))
+    availability = services['clinic_availability']
+    other_services = '<div class="additional-services"><h3>บริการทันตกรรมอื่น ๆ</h3><ul>' + ''.join('<li>' + esc(item) + '</li>' for item in availability['additional_services']) + f'</ul><p>สอบถามรายละเอียดและนัดหมายผ่าน <a href="{esc(c["line_url"])}" target="_blank" rel="noopener noreferrer">LINE {esc(c["line_id"])}</a></p></div>'
+    page.select_one('#care').append(fragment(other_services))
     page.select_one('#articles').append(fragment('<p class="article-hub-link"><a class="text-link" href="/articles/">ดูบทความทั้งหมด ↗</a></p>'))
-    page.select_one('.team-note').string = 'คุณหมออนุธิดา: ชื่อและคุณวุฒิยืนยันแล้ว · ประวัติและรายชื่อคุณหมออีก 7 ท่านรอข้อมูลยืนยัน'
+    page.select_one('.team-note').string = 'กรุณาสอบถามตารางออกตรวจล่าสุดกับคลินิกก่อนนัดหมาย'
     render_reviews(page, reviews)
     if mode == 'production':
         for element in page.select('.preview-bar,#notes,.section-draft-note'):
@@ -180,7 +205,7 @@ def build(output, mode='preview'):
             body = '<span class="pending-label">ฉบับร่าง · รอทันตแพทย์ตรวจทาน</span><p class="editorial-lead">' + esc(service['lead']) + '</p>'
             for section in service['sections']:
                 body += '<section class="editorial-section"><h2>' + esc(section['heading']) + '</h2>' + ''.join('<p>' + esc(p) + '</p>' for p in section['paragraphs']) + '</section>'
-            note = 'ข้อมูลทั่วไปสำหรับตรวจทาน ยังไม่ยืนยันรายละเอียดบริการ ราคา แบรนด์เครื่องมือ หรือผู้ให้การรักษาของคลินิก กรุณาสอบถามคลินิกก่อนนัดหมาย' if mode == 'preview' else 'ข้อมูลทั่วไปไม่แทนการตรวจประเมินรายบุคคล กรุณาสอบถามรายละเอียดและนัดหมายกับคลินิก'
+            note = 'คลินิกระบุว่ามีบริการนี้ในเว็บไซต์ปัจจุบัน เนื้อหาความรู้หน้านี้ยังรอทันตแพทย์ตรวจทาน กรุณาสอบถามแนวทางการรักษา ค่าใช้จ่าย และวันนัดกับคลินิก' if mode == 'preview' else 'ข้อมูลทั่วไปไม่แทนการตรวจประเมินรายบุคคล กรุณาสอบถามรายละเอียดและนัดหมายกับคลินิก'
             body += '<aside class="editorial-takeaway"><p>' + note + '</p></aside><div class="editorial-citations">อ้างอิง: ' + ' · '.join(f'<a href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">{esc(s["label"])}</a>' for s in service['sources']) + '</div>'
             path = stage / 'services' / service['slug'] / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)

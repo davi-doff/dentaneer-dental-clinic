@@ -19,6 +19,7 @@ Sources:
 - `content/services.json`: five sourced service drafts.
 - `content/editorial-drafts.json`: three full articles and ten FAQ answers.
 - `content/reviews.json`: three short public Google Maps excerpts, with attribution and a dated rating/count snapshot.
+- `content/live-site-audit.json`: current-site provenance, portrait matching and owner/source conflict resolution.
 - `templates/index.html`: approved homepage design.
 - `static/`: styles, interactions and used images.
 
@@ -32,7 +33,9 @@ Open daily: Monday–Friday 12:00–20:00; Saturday–Sunday 09:00–18:00.
 
 Phone: 061-6245053. [Google Maps](https://maps.app.goo.gl/ErVh54UezWfu4Br77). [LINE @dentaneer](https://lin.ee/PQXEHQ5). [Facebook](https://www.facebook.com/DentaneerDC).
 
-Dentist: อนุธิดา ฝั้นสาย — ทันตแพทย์วุฒิบัตรสาขาทันตกรรมทั่วไปขั้นสูง. Her schedule and seven other dentists' identities/qualifications remain unconfirmed. Preview retains draft placements; approved production output excludes unconfirmed profiles and empty reviews.
+Dentist: อนุธิดา ฝั้นสาย — ทันตแพทย์วุฒิบัตรสาขาทันตกรรมทั่วไปขั้นสูง. Following the owner's instruction to use the live clinic site, all eight doctors now have the names, English names, qualifications and care fields listed there. Seven source portraits were matched byte-for-byte to the existing local assets; the owner-selected first portrait remains. DDS is retained as published; no universities, graduation dates or specialist board credentials were inferred for the other seven doctors. Appointment schedules were not listed, so the profiles direct visitors to ask the clinic.
+
+The live homepage confirms the existing five service topics and six additional service groups. Availability is recorded separately from clinical approval: the educational service copy, articles and health FAQ still await actual clinical review. The earlier owner-confirmed contact details and advanced-general-dentistry credential remain authoritative; the old website's different LINE short link does not replace the owner's latest link.
 
 ## Review and release
 
@@ -61,6 +64,6 @@ Local Edge checks also cover the homepage at 1440/768/390/360 px, all five servi
 
 - Choose local or online CMS; implement and verify persistent editing and access control.
 - Actual clinical review and confirmed clinic-specific service details.
-- Remaining dentist data, or omit those profiles at launch.
+- Doctor schedules and any further educational detail only if the owner wants to display them; do not invent missing fields.
 - Connect hosting, review a shared preview and obtain final migration approval.
 - Back up DNS, check old paths and retain rollback before replacing the Google Sites mapping. Do not delete the old site or cancel domain registration during preparation.

@@ -3,6 +3,13 @@
   "reviewed_by": null,
   "approved_for_publication": false,
   "sources_checked_on": "2026-12-08",
+  "clinic_availability": {
+    "confirmed_from": "live_clinic_website",
+    "source_url": "https://www.dentaneerclinic.com/home",
+    "checked_on": "2026-12-08",
+    "primary_service_slugs": ["orthodontics", "clear-aligners", "veneers", "dental-implants", "pediatric-dentistry"],
+    "additional_services": ["ขูดหินปูน อุดฟัน ถอนฟัน", "ผ่าฟันคุดและศัลยกรรมช่องปาก", "รักษารากฟัน", "ครอบฟัน", "ฟอกสีฟัน", "ฟันปลอม"]
+  },
   "services": [
     {
       "slug": "orthodontics",
@@ -60,7 +67,7 @@
       "sections": [
         {"heading": "เริ่มตรวจเมื่อไร", "paragraphs": ["แนวทาง ADA แนะนำให้เริ่มตรวจหลังฟันซี่แรกขึ้น และไม่ช้ากว่าวันเกิดปีแรก เพื่อประเมินช่องปากและให้ผู้ปกครองได้คำแนะนำที่เหมาะกับเด็ก"]},
         {"heading": "เลือกการดูแลตามความต้องการ", "paragraphs": ["เด็กอาจได้รับการดูแลจากทันตแพทย์ทั่วไปหรือทันตแพทย์สำหรับเด็กตามความเหมาะสม หากมีความต้องการเฉพาะด้านสุขภาพหรือพฤติกรรม ทันตแพทย์อาจแนะนำการดูแลเพิ่มเติมหรือส่งต่อ"]},
-        {"heading": "ข้อมูลที่ผู้ปกครองควรเตรียม", "paragraphs": ["เตรียมประวัติสุขภาพและเรื่องที่กังวล เช่น อาการปวดหรือความกลัวการทำฟัน เพื่อหารือแนวทางร่วมกัน หน้านี้ยังไม่ยืนยันรายชื่อทันตแพทย์เฉพาะทางเด็กหรือบริการเฉพาะของคลินิก"]}
+        {"heading": "ข้อมูลที่ผู้ปกครองควรเตรียม", "paragraphs": ["เตรียมประวัติสุขภาพและเรื่องที่กังวล เช่น อาการปวดหรือความกลัวการทำฟัน เพื่อหารือแนวทางร่วมกัน สอบถามคลินิกเพื่อเลือกวันนัดและผู้ดูแลที่เหมาะสมกับเด็กแต่ละคน"]}
       ],
       "sources": [{"label": "ADA MouthHealthy — Pediatric Dentistry", "url": "https://www.mouthhealthy.org/all-topics-a-z/pediatric-dentistry-odontopediatria"}]
     }
