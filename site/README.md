@@ -49,19 +49,23 @@ The full clinical build (`python tools/build-site.py --mode production`) remains
 
 For this release, run `python tools/prepare-launch.py --help` and build to a separate public output directory, then bundle that directory with `tools/bundle-worker.py`. These tools retain clinic facts, eight dentists, service names, three real review excerpts and two contact/booking FAQ answers. They exclude medical article drafts, health FAQ and educational service pages. Never deploy the full preview output directly.
 
-Production uses the native Sites project `appgprj_6b18222263ac81918e35d41b8f6f5120`. Its source checkout is `D:/website/Dentaneer/hosting/dentaneer-clinic`; this GitHub branch is a source backup. The Worker implements HTTPS and legacy-path redirects. GoDaddy CNAME `www` now points to `custom-domains.chatgpt.site`; verification TXT records are retained. Custom-domain and SSL status are active. Validated TLS, homepage 200, `/home` 301 with query preservation, and excluded clinical page 404. Some networks may retain the old DNS answer until their cache expires. Existing apex forwarding and unrelated DNS records are preserved.
+## Automatic deployment
 
-The GitHub workflow tests/builds only this directory and uploads a seven-day preview ZIP. It has no hosting credentials and does not publish or change DNS. Keep this backup branch separate from the older React app on `main`.
+The public website comes from `site/` on `main`. Edit `content/`, `static/` or `templates/` here. Every main push runs the checks, builds the public files in an empty temporary directory and deploys them through the GitHub environment `dentaneer-live`. Pull requests only run checks and generate a preview. The older React app at the repository root is separate.
+
+The GitHub environment restricts deployment to the main branch. Its secret `DENTANEER_DEPLOY_TOKEN` is used only by the upload step. Sites keeps only its SHA-256 digest in the secret `DENTANEER_DEPLOY_SHA256`. The Worker validates the upload, then replaces one R2 object atomically. The response header `X-Dentaneer-Revision` identifies the active Git commit. The workflow checks the public homepage, CSS and logo against the uploaded bytes. For rollback, revert the problematic commit on main. To retry a failed upload, run the workflow on the current main commit.
+
+The native Sites project `appgprj_6b18222263ac81918e35d41b8f6f5120` serves HTTPS, legacy redirects and the deployment endpoint. The GitHub workflow publishes static output only. Changes to the Worker, deployment protocol or storage binding require a separate native Sites release from `D:/website/Dentaneer/hosting/dentaneer-clinic`. Preserve the `BUCKET` binding and the bundled public fallback. GoDaddy forwards the apex to www. No DNS changes are needed for site updates.
 
 ## Verify
 
 ```powershell
 python -m unittest discover -s tests -v
-node --test tests/test_worker.mjs
+node --test tests/test_worker.mjs tests/test_release.mjs
 python tools/build-site.py
 ```
 
-The release passed 14 Python tests and five Node routing tests. Public browser checks covered 1280/900/768/360 px without overflow.
+The release passed 14 Python tests and seven Node tests. Public browser checks covered 1280/900/768/360 px without overflow.
 
 Local Edge checks also cover the homepage at 1440/768/390/360 px, all five services at 1440/390/360 px, three article dialogs/reading pages, ten FAQ answers, eight matching dentist dialogs, contacts and local asset links. Private QA/downloads are excluded from Git and deployment.
 

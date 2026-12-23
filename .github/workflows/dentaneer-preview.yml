@@ -1,18 +1,17 @@
-name: Dentaneer preview checks
+name: Dentaneer checks and deployment
 
 on:
   pull_request:
     paths: ['site/**', '.github/workflows/dentaneer-preview.yml']
   push:
-    branches: ['codex/dentaneer-launch-prep']
-    paths: ['site/**', '.github/workflows/dentaneer-preview.yml']
+    branches: ['main', 'codex/dentaneer-launch-prep']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  preview:
+  checks:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -30,12 +29,48 @@ jobs:
       - name: Check content, release gate and redirects
         run: python -m unittest discover -s tests -v
       - name: Check public HTTP routing
-        run: node --test tests/test_worker.mjs
+        run: node --test tests/*.mjs
+      - name: Build isolated public release
+        run: python tools/publish.py
       - name: Build draft preview
+        if: github.event_name == 'pull_request'
         run: python tools/build-site.py --mode preview
       - uses: actions/upload-artifact@v7
+        if: github.event_name == 'pull_request'
         with:
           name: dentaneer-draft-preview
           path: site/dist/
           if-no-files-found: error
           retention-days: 7
+
+  deploy:
+    needs: checks
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: dentaneer-live
+      url: https://www.dentaneerclinic.com/
+    concurrency:
+      group: dentaneer-live
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r site/requirements.txt
+      - name: Skip superseded commits
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [ "$latest" = "$GITHUB_SHA" ]; then echo "current=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Publish and verify the live release
+        if: steps.latest.outputs.current == 'true'
+        env:
+          DENTANEER_DEPLOY_TOKEN: ${{ secrets.DENTANEER_DEPLOY_TOKEN }}
+        run: python site/tools/publish.py --deploy
