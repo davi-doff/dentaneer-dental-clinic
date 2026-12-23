@@ -1,0 +1,16 @@
+{
+  "checked_on": "2026-12-08",
+  "authorized_source": "https://www.dentaneerclinic.com/",
+  "pages_checked": ["https://www.dentaneerclinic.com/home", "https://www.dentaneerclinic.com/สาระนาร"],
+  "doctor_records": 8,
+  "portrait_verification": "Seven current-source image files match SHA-256 hashes of source-17.jpg through source-23.jpg, in the corresponding doctor columns. The first portrait retains the owner's chosen replacement.",
+  "service_groups": 11,
+  "source_article_topics": ["ฟันผุและปัจจัยเสี่ยง", "การจัดฟัน"],
+  "medical_article_note": "The existing site includes two long medical articles. Their presence is recorded; they do not identify a clinical reviewer or approve the new site's medical drafts. Existing sourced drafts remain for review.",
+  "missing_on_source": ["Doctor appointment schedules", "Universities and graduation dates", "Fees and payment terms", "Confirmed treatment eligibility or insurance policies"],
+  "conflict_resolution": {
+    "line_link_on_source": "https://lin.ee/XEVTbky",
+    "line_link_used": "https://lin.ee/PQXEHQ5",
+    "reason": "Keep the most recent owner-confirmed LINE link. Retain owner-confirmed address, hours and credential wording."
+  }
+}

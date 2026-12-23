@@ -1,0 +1,8 @@
+# Set the Netlify base directory to site when connecting this repository.
+# Draft preview only; this configuration does not publish by itself.
+[build]
+  command = "pip install -r requirements.txt && python -m unittest discover -s tests -v && python tools/build-site.py --mode preview"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
