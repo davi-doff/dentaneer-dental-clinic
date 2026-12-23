@@ -2,7 +2,17 @@
 
 The owner explicitly approved replacing the old website on 8 December 2026. The owner subsequently removed the Google Sites domain mapping. Repointing DNS alone to Google will therefore not restore the old site unless that mapping is added again.
 
-## Published site
+## Current deployment
+
+GitHub Actions builds the public site on main pushes and verifies the served revision, HTML, stylesheet and logo. The HTML check tolerates Cloudflare's per-request challenge script at the end of the document. See the site README for deployment and rollback instructions. The native Worker uses R2 binding `BUCKET` for the active public release and retains the bundled files as a fallback. The native version stays the same for static updates.
+
+- Production URL: https://www.dentaneerclinic.com/
+- Deployment environment: `dentaneer-live` (main branch only).
+- Worker source: `50227e658daef22eddbc205474bb84122f6b3441`.
+- Worker version: `appgprj_6b18222263ac81918e35d41b8f6f5120~appgver_ac3fec1efae481919961100cf9547379`.
+- Worker deployment: `appgdep_6b2b79a423b481918a5065856f42b6b8`.
+
+## Original launch
 
 - Hosting: ChatGPT Sites (Cloudflare runtime).
 - Public URL: https://dentaneer-clinic.honest-fairy-9542.chatgpt.site

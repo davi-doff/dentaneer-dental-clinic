@@ -54,6 +54,21 @@ def request(method, path, **kwargs):
         connection.close()
 
 
+def matches_public_file(path, content, expected):
+    if content == expected:
+        return True
+    if path != '/':
+        return False
+    # Cloudflare may append a per-request challenge script just before </body>.
+    prefix, closing, suffix = expected.rpartition(b'</body>')
+    if not closing or not content.startswith(prefix) or not content.endswith(closing + suffix):
+        return False
+    extra = content[len(prefix):-len(closing + suffix)]
+    return (extra.startswith(b'<script>') and extra.endswith(b'</script>')
+            and extra.count(b'</script>') == 1 and b'window.__CF$cv$params=' in extra
+            and b'/cdn-cgi/challenge-platform/' in extra)
+
+
 def publish(revision, package, files):
     if os.environ.get('GITHUB_REF') != 'refs/heads/main' or os.environ.get('GITHUB_EVENT_NAME') not in {'push', 'workflow_dispatch'}:
         raise ValueError('Deploy only from main on push or manual dispatch')
@@ -68,7 +83,8 @@ def publish(revision, package, files):
         start, size = files[name][:2]
         for attempt in range(4):
             status, headers, content = request('GET', path + '?verify=' + revision)
-            if status == 200 and headers.get('X-Dentaneer-Revision') == revision and content == package[start:start+size]:
+            if (status == 200 and headers.get('X-Dentaneer-Revision') == revision
+                    and matches_public_file(path, content, package[start:start+size])):
                 break
             if attempt == 3:
                 raise RuntimeError(f'Live verification failed for {path} (HTTP {status})')
